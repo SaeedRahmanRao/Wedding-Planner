@@ -1,0 +1,455 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Enhanced Light Theme Colors */
+  --background: 0 0% 99.6%;
+  --foreground: 0 0% 10.2%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 10.2%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 10.2%;
+  --primary: 262 83% 58%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 210 40% 96.1%;
+  --secondary-foreground: 215 25% 27%;
+  --muted: 210 40% 98%;
+  --muted-foreground: 215 16% 47%;
+  --accent: 262 83% 58%;
+  --accent-foreground: 262 83% 58%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 214.3 31.8% 91.4%;
+  --input: 214.3 31.8% 91.4%;
+  --ring: 262 83% 58%;
+  --radius: 0.75rem;
+
+  /* Wedding Theme Colors */
+  --wedding-primary: #7c3aed;
+  --wedding-secondary: #ec4899;
+  --wedding-accent: #f59e0b;
+  --wedding-success: #10b981;
+  --wedding-warning: #f59e0b;
+  --wedding-error: #ef4444;
+
+  /* Event Colors */
+  --mehndi-color: #f59e0b;
+  --barat-color: #ef4444;
+  --walima-color: #10b981;
+  --custom-color: #7c3aed;
+  --general-color: #6b7280;
+
+  /* Chart Colors */
+  --chart-1: #7c3aed;
+  --chart-2: #ec4899;
+  --chart-3: #f59e0b;
+  --chart-4: #10b981;
+  --chart-5: #06b6d4;
+}
+
+.dark {
+  /* Enhanced Dark Theme Colors */
+  --background: 240 10% 3.9%;
+  --foreground: 0 0% 98%;
+  --card: 240 10% 3.9%;
+  --card-foreground: 0 0% 98%;
+  --popover: 240 10% 3.9%;
+  --popover-foreground: 0 0% 98%;
+  --primary: 262 83% 58%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 240 3.7% 15.9%;
+  --secondary-foreground: 0 0% 98%;
+  --muted: 240 3.7% 15.9%;
+  --muted-foreground: 240 5% 64.9%;
+  --accent: 240 3.7% 15.9%;
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 240 3.7% 15.9%;
+  --input: 240 3.7% 15.9%;
+  --ring: 262 83% 58%;
+
+  /* Wedding Theme Colors - Dark */
+  --wedding-primary: #a855f7;
+  --wedding-secondary: #f472b6;
+  --wedding-accent: #fbbf24;
+  --wedding-success: #34d399;
+  --wedding-warning: #fbbf24;
+  --wedding-error: #f87171;
+
+  /* Event Colors - Dark */
+  --mehndi-color: #fbbf24;
+  --barat-color: #f87171;
+  --walima-color: #34d399;
+  --custom-color: #a855f7;
+  --general-color: #9ca3af;
+}
+
+
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Enhanced Navigation */
+.navigation-bar {
+  background: linear-gradient(135deg, var(--wedding-primary) 0%, var(--wedding-secondary) 100%);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-link {
+  transition: all 0.2s ease-in-out;
+  border-radius: 0.5rem;
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.nav-link.active {
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Enhanced Dialog Styling */
+.dialog-overlay {
+  background: rgba(0, 0, 0, 0.7) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+.dialog-content {
+  background: var(--card) !important;
+  border: 2px solid var(--border) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25) !important;
+  color: var(--card-foreground) !important;
+  max-width: 500px !important;
+  width: 90vw !important;
+}
+
+/* Enhanced Form Elements */
+.form-input,
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="email"],
+input[type="password"],
+select,
+textarea {
+  background: var(--input) !important;
+  border: 2px solid var(--border) !important;
+  border-radius: var(--radius-md) !important;
+  color: var(--foreground) !important;
+  padding: 0.75rem !important;
+  font-size: 0.875rem !important;
+  transition: all 0.2s ease !important;
+  width: 100% !important;
+}
+
+.form-input:focus,
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--wedding-primary) !important;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1) !important;
+  outline: none !important;
+  background: var(--card) !important;
+}
+
+.form-input::placeholder,
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted-foreground) !important;
+  opacity: 0.7 !important;
+}
+
+/* Enhanced Labels */
+label {
+  color: var(--foreground) !important;
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+  margin-bottom: 0.5rem !important;
+  display: block !important;
+}
+
+/* Enhanced Textarea */
+textarea {
+  min-height: 100px !important;
+  resize: vertical !important;
+  font-family: inherit !important;
+}
+
+/* Enhanced Buttons */
+.btn-primary,
+button[type="submit"] {
+  background: linear-gradient(135deg, var(--wedding-primary) 0%, var(--wedding-secondary) 100%) !important;
+  border: none !important;
+  color: white !important;
+  font-weight: 600 !important;
+  padding: 0.75rem 1.5rem !important;
+  border-radius: var(--radius-md) !important;
+  transition: all 0.2s ease !important;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3) !important;
+  cursor: pointer !important;
+}
+
+.btn-primary:hover,
+button[type="submit"]:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4) !important;
+}
+
+.btn-secondary {
+  background: var(--secondary) !important;
+  color: var(--secondary-foreground) !important;
+  border: 2px solid var(--border) !important;
+  transition: all 0.2s ease !important;
+  padding: 0.75rem 1.5rem !important;
+  border-radius: var(--radius-md) !important;
+  font-weight: 500 !important;
+}
+
+.btn-secondary:hover {
+  background: var(--accent) !important;
+  border-color: var(--wedding-primary) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Enhanced Cards */
+.enhanced-card {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+  transition: all 0.3s ease !important;
+  color: var(--card-foreground) !important;
+}
+
+.enhanced-card:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1) !important;
+  border-color: var(--wedding-primary) !important;
+}
+
+/* Event-specific styling */
+.event-mehndi {
+  border-left: 4px solid var(--mehndi-color) !important;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.05) 0%, rgba(245, 158, 11, 0.02) 100%) !important;
+}
+
+.event-barat {
+  border-left: 4px solid var(--barat-color) !important;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.05) 0%, rgba(239, 68, 68, 0.02) 100%) !important;
+}
+
+.event-walima {
+  border-left: 4px solid var(--walima-color) !important;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, rgba(16, 185, 129, 0.02) 100%) !important;
+}
+
+.event-custom {
+  border-left: 4px solid var(--custom-color) !important;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.05) 0%, rgba(124, 58, 237, 0.02) 100%) !important;
+}
+
+.event-general {
+  border-left: 4px solid var(--general-color) !important;
+  background: linear-gradient(135deg, rgba(107, 114, 128, 0.05) 0%, rgba(107, 114, 128, 0.02) 100%) !important;
+}
+
+/* Enhanced Progress Bars */
+.progress-bar {
+  height: 8px !important;
+  border-radius: 4px !important;
+  overflow: hidden !important;
+  background: var(--muted) !important;
+}
+
+.progress-mehndi {
+  background: linear-gradient(90deg, var(--mehndi-color) 0%, #fbbf24 100%) !important;
+  box-shadow: 0 2px 4px rgba(245, 158, 11, 0.3) !important;
+}
+
+.progress-barat {
+  background: linear-gradient(90deg, var(--barat-color) 0%, #f87171 100%) !important;
+  box-shadow: 0 2px 4px rgba(239, 68, 68, 0.3) !important;
+}
+
+.progress-walima {
+  background: linear-gradient(90deg, var(--walima-color) 0%, #34d399 100%) !important;
+  box-shadow: 0 2px 4px rgba(16, 185, 129, 0.3) !important;
+}
+
+.progress-custom {
+  background: linear-gradient(90deg, var(--custom-color) 0%, #a855f7 100%) !important;
+  box-shadow: 0 2px 4px rgba(124, 58, 237, 0.3) !important;
+}
+
+.progress-general {
+  background: linear-gradient(90deg, var(--general-color) 0%, #9ca3af 100%) !important;
+  box-shadow: 0 2px 4px rgba(107, 114, 128, 0.3) !important;
+}
+
+/* Enhanced Badges */
+.badge-completed {
+  background: linear-gradient(135deg, var(--wedding-success) 0%, #34d399 100%) !important;
+  color: white !important;
+  font-weight: 600 !important;
+  box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2) !important;
+}
+
+.badge-pending {
+  background: linear-gradient(135deg, var(--wedding-warning) 0%, #fbbf24 100%) !important;
+  color: white !important;
+  font-weight: 600 !important;
+  box-shadow: 0 2px 4px rgba(245, 158, 11, 0.2) !important;
+}
+
+.badge-overdue {
+  background: linear-gradient(135deg, var(--wedding-error) 0%, #f87171 100%) !important;
+  color: white !important;
+  font-weight: 600 !important;
+  box-shadow: 0 2px 4px rgba(239, 68, 68, 0.2) !important;
+}
+
+.badge-outline {
+  background: transparent !important;
+  border: 1px solid var(--border) !important;
+  color: var(--foreground) !important;
+}
+
+/* Date Input Specific Styling */
+input[type="date"] {
+  position: relative !important;
+  cursor: pointer !important;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.8 !important;
+  cursor: pointer !important;
+  padding: 4px !important;
+  border-radius: 4px !important;
+  transition: all 0.2s ease !important;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1 !important;
+  background: rgba(124, 58, 237, 0.1) !important;
+}
+
+/* Dialog Header Styling */
+.dialog-header h2 {
+  color: var(--foreground) !important;
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
+  margin: 0 !important;
+}
+
+/* Form Spacing */
+.form-group {
+  margin-bottom: 1rem !important;
+}
+
+.form-group:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* Animation Classes */
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.slide-up {
+  animation: slideUp 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .dialog-content {
+    width: 95vw !important;
+    margin: 1rem !important;
+  }
+
+  .enhanced-card {
+    margin: 0.5rem !important;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100% !important;
+    margin-bottom: 0.5rem !important;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--muted);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--wedding-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--wedding-secondary);
+}
+
+/* Ensure proper text visibility in all contexts */
+* {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--foreground) !important;
+}
+
+p {
+  color: var(--foreground) !important;
+}
+
+.text-muted-foreground {
+  color: var(--muted-foreground) !important;
+}
